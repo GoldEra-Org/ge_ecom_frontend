@@ -1,24 +1,25 @@
-import type { Locale } from "@/i18n";
-import type { Dict } from "@/i18n";
+import Link from "next/link";
+import { localePath, type Dict, type Locale } from "@/i18n";
 import type { Product } from "@/lib/types";
 
 /** One card per maker, with how many of its pieces are listed. */
 export function BrandsStrip({ products, locale, t }: { products: Product[]; locale: Locale; t: Dict }) {
-  const makers = new Map<number, { name: string; n: number }>();
+  const makers = new Map<number, { name: string; slug: string; n: number }>();
   for (const p of products) {
     const name = locale === "ar" ? p.manufacturerAr : p.manufacturerEn;
     const m = makers.get(p.manufacturerId);
     if (m) m.n++;
-    else if (name) makers.set(p.manufacturerId, { name, n: 1 });
+    else if (name) makers.set(p.manufacturerId, { name, slug: p.manufacturerSlug, n: 1 });
   }
   if (!makers.size) return null;
   return (
     <div className="brands">
       {[...makers].map(([id, m]) => (
-        <div className="brand-card" key={id}>
+        // NAV-04: each card leads to its brand page, as on /brands.
+        <Link className="brand-card" key={id} href={localePath(locale, `/brands/${m.slug}`)}>
           <b>{m.name}</b>
           <span>{t.brands.pieces.replace("{n}", String(m.n))}</span>
-        </div>
+        </Link>
       ))}
     </div>
   );

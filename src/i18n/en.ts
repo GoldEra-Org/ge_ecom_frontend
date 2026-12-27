@@ -322,6 +322,7 @@ export const en = {
     tiktok: "GoldGram on TikTok",
     whatsapp: "GoldGram on WhatsApp",
     tagline: "Certified gold and silver bars and coins from licensed makers, at today's price.",
+    brands: "Brands",
     hotline: "Hotline",
     email: "Email",
     shop: "Shop",
