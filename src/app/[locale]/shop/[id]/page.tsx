@@ -19,7 +19,7 @@ import { descriptionText, isHtmlDescription } from "@/lib/description";
 import { SITE_URL, absoluteUrl, breadcrumbList, jsonLd, productJsonLd, routeParams } from "@/lib/seo";
 import { cairoToday, egp, getBusiness, getSeoEntry, getWeightList, isBar, priceVars } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
-import { filterPath, mergeBars } from "@/lib/shop-links";
+import { CATEGORY_URLS, filterPath, mergeBars } from "@/lib/shop-links";
 import type { Product } from "@/lib/types";
 import { getTexts } from "@/lib/site-texts";
 import { getPricesOrNull, getProducts } from "@/lib/server-api";
@@ -120,10 +120,13 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/shop/
   const shop = localePath(locale, `/shop`);
   const buyback = buybackPiastres(p, prices);
   const kindPath = filterPath(p.category);
-  // The trail step is named as the page it links to: a small bar (category "ingot") lives on the Bars
-  // page, so it reads "Gold bars" there, as that page's own trail does, not "Small bars" (NAV-02).
+  // The trail step is named as the page it links to (NAV-02): that page's breadcrumb label from the SEO
+  // panel when it has one, else its category's name. A small bar (category "ingot") lives on the Bars
+  // page, so it reads as Bars there, not "Small bars".
   const merged = mergeBars(await getProducts()).find((x) => x.id === p.id) ?? p;
-  const trailKind = (locale === "ar" ? merged.categoryNameAr : merged.categoryNameEn) || null;
+  const kindKey = kindPath.slice(1);
+  const kindEntry = kindKey in CATEGORY_URLS ? await getSeoEntry("category", kindKey) : null;
+  const trailKind = kindEntry?.breadcrumbLabel?.[locale] || (locale === "ar" ? merged.categoryNameAr : merged.categoryNameEn) || null;
   // A bar's trail has its weight page as a step too (NAV-02): Bars / 10 grams / the bar.
   const weight = isBar(p) ? (await getWeightList(await getProducts())).find((w) => w.grams === p.weightGrams) : undefined;
 
