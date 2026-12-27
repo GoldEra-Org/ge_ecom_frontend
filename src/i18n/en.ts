@@ -247,6 +247,9 @@ export const en = {
     price: "Price",
     withPackaging: "Cashback with packaging",
     withoutPackaging: "Cashback without packaging",
+    makingPerGram: "Making charge per gram",
+    makingTotal: "Making charge, total",
+    buybackGram: "Buyback per gram (in the app)",
     add: "Add to cart",
     best: "Best price",
     note: "Prices follow today's board and change on their own when a new one is published. Cashback is what GoldGram adds per gram, on top of today's price, when you sell the piece back to us, with its original packaging intact or without it.",
@@ -446,6 +449,18 @@ export const en = {
     colMaking: "Making charge",
     empty: "No pieces to show right now.",
     note: "The making charge is shown separately from the metal on every product and on your invoice. The metal value moves with the market; the making charge is fixed per piece.",
+    whatTitle: "What is a making charge?",
+    whatBody: [
+      "The making charge is the cost of turning gold into a finished, certified piece: minting, the assay card and the certificate. It is added to the value of the metal, so the price of a piece is the gold at today's price plus its making charge.",
+      "The metal is priced the same whoever makes it, so two brands of the same weight and karat differ only by their making charge. Compare the charge per gram, which works across weights, and the total for the piece.",
+    ],
+    faq: [
+      { q: "What is the making charge?", a: "It is what it costs to turn raw gold into a finished, certified piece: minting, the assay card and the certificate. It is shown apart from the value of the metal on every piece and on your invoice." },
+      { q: "How is the price of a piece worked out?", a: "It is the value of the gold at today's price (the weight times the price per gram of its karat) plus the making charge of the piece. The metal moves with the market, so prices follow the board; the making charge is fixed per piece." },
+      { q: "Why does the making charge differ between brands?", a: "Each brand sets the making charge of its pieces. The gold is priced the same, so for the same weight and karat the brand with the lower making charge is cheaper. Use the charge per gram to compare pieces of different weights." },
+      { q: "What is cashback, and what do I get when I sell a piece back?", a: "You sell back in the GoldGram app. The buyback price is today's sell price of the gold for the weight of the piece, plus the cashback per gram shown in the table, with the original packaging intact or without it. The making charge is not part of that price." },
+      { q: "Do these figures change?", a: "Prices and buyback figures follow today's board and update on their own when a new one is published. A making charge changes only when it is changed for the piece." },
+    ],
   },
   cart: {
     title: "Your cart",

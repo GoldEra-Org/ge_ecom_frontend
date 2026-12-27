@@ -184,13 +184,25 @@ export function CompareTool({
   // The table's rows top to bottom: the GA4 list and each row's position in it.
   const shownRows = showAll ? groups.flatMap((g) => g.rows) : rows;
   useListView(LISTS.makingCharges, shownRows);
+  // The making-charges table (showAll) adds the making charge per gram and in total, and the buy-back
+  // per gram: the figures that page is read for. Each brand is a link to its piece.
+  const cols = showAll ? 8 : 5;
+  const buybackGram = (p: Product) => {
+    const total = buyback(p, "with");
+    return total === null ? "—" : poundsParts(Math.round(total / p.weightGrams)).full;
+  };
   const renderRow = (p: Product, index: number, size: number) => (
     <tr key={p.id} data-product={p.id}>
       <th scope="row">
-        {brand(p)}
+        <Link href={href(`/shop/${p.slug}`)} onClick={() => selectItem(p, LISTS.makingCharges, shownRows.indexOf(p))}>
+          {brand(p)}
+        </Link>
         {index === 0 && size > 1 ? <em className="pdp-tag">{t.compare.best}</em> : null}
       </th>
+      {showAll ? <td className="cmp-making">{poundsParts(Math.round(p.laborPiastres / p.weightGrams)).full}</td> : null}
+      {showAll ? <td className="cmp-making-total">{egp(p.laborPiastres)}</td> : null}
       <td className="cmp-price">{egp(p.pricePiastres)}</td>
+      {showAll ? <td className="cmp-buyback">{buybackGram(p)}</td> : null}
       <td className="cmp-with">{perGram(p, "with")}</td>
       <td className="cmp-without">{perGram(p, "without")}</td>
       <td className="cmp-add">
@@ -246,7 +258,10 @@ export function CompareTool({
           <thead>
             <tr>
               <th scope="col">{t.compare.brand}</th>
+              {showAll ? <th scope="col">{t.compare.makingPerGram}</th> : null}
+              {showAll ? <th scope="col">{t.compare.makingTotal}</th> : null}
               <th scope="col">{t.compare.price}</th>
+              {showAll ? <th scope="col">{t.compare.buybackGram}</th> : null}
               <th scope="col">{t.compare.withPackaging}</th>
               <th scope="col">{t.compare.withoutPackaging}</th>
               <td>
@@ -257,7 +272,7 @@ export function CompareTool({
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={5} className="cmp-none">
+                <td colSpan={cols} className="cmp-none">
                   {t.compare.noneOfKind}
                 </td>
               </tr>
@@ -266,7 +281,7 @@ export function CompareTool({
               ? groups.map((group) => (
                   <Fragment key={`${group.kind}-${group.weight}`}>
                     <tr className="cmp-group">
-                      <th scope="colgroup" colSpan={5}>
+                      <th scope="colgroup" colSpan={cols}>
                         {pieceName(group.kind, group.weight)}
                       </th>
                     </tr>

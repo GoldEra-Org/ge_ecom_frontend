@@ -8,8 +8,9 @@ import { getPricesOrNull, getProducts } from "@/lib/server-api";
 import { getTexts } from "@/lib/site-texts";
 import { getSeoEntry, priceVars } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
-import { EntryFaq, EntryHeadCode, entryH1, EntryIntro, JsonLd } from "@/components/seo-blocks";
-import { breadcrumbList, queryRecord, routeParams } from "@/lib/seo";
+import { FaqList } from "@/components/home-client";
+import { EntryHeadCode, entryH1, EntryIntro, JsonLd } from "@/components/seo-blocks";
+import { breadcrumbList, faqPageJsonLd, queryRecord, routeParams } from "@/lib/seo";
 import "../../styles/compare.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/making-charges">): Promise<Metadata> {
@@ -25,6 +26,9 @@ export default async function MakingChargesPage({ params }: PageProps<"/[locale]
   // No catch on the catalogue: if it cannot be loaded, error.tsx offers a retry.
   const [t, products, prices, entry] = await Promise.all([getTexts(locale), getProducts(), getPricesOrNull(), getSeoEntry("static", "making-charges")]);
   const query = queryRecord(canonical);
+  // The questions of the page (PG-09): the dashboard's when it has saved some, else the built-in ones.
+  const saved = (entry?.faq ?? []).map((f) => ({ q: f.q?.[locale] ?? "", a: f.a?.[locale] ?? "" })).filter((f) => f.q.trim() && f.a.trim());
+  const faq = saved.length ? saved : t.making.faq;
 
   return (
     <div className="page">
@@ -62,7 +66,18 @@ export default async function MakingChargesPage({ params }: PageProps<"/[locale]
             )}
 
             <p className="buy-note" style={{ marginTop: "var(--s6)" }}>{t.making.note}</p>
-            <EntryFaq entry={entry} locale={locale} title={t.pages.faqTitle} />
+
+            <section className="pr-sec">
+              <h2>{t.making.whatTitle}</h2>
+              {t.making.whatBody.map((paragraph) => (
+                <p className="pr-note" key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+            <section className="pr-sec">
+              <h2>{t.pages.faqTitle}</h2>
+              <FaqList items={faq} id="making-faq" />
+              <JsonLd data={faqPageJsonLd(faq)} />
+            </section>
           </section>
         </div>
       </div>
