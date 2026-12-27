@@ -112,6 +112,9 @@ export function changeParts(pct: number): { arrow: string; value: string; down: 
   return { arrow: pct < 0 ? "▼" : pct > 0 ? "▲" : "•", value, down: pct < 0 };
 }
 
+/** A karat's change since the last update: the backend's field, else (an older backend) its change today. */
+export const sinceUpdatePct = (karat: { changePct: number; sinceUpdatePct?: number }): number => karat.sinceUpdatePct ?? karat.changePct;
+
 /** "▲ 0.8% today" in English, "0.8% ▲ اليوم" in Arabic, as the prototypes set it. */
 export function changeLine(pct: number, locale: Locale, word: string): { text: string; down: boolean } {
   const { arrow, value, down } = changeParts(pct);

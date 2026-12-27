@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { fmt } from "@/i18n";
-import { changeParts, pounds, poundsParts } from "@/lib/format";
+import { changeParts, pounds, poundsParts, sinceUpdatePct } from "@/lib/format";
 import { useLivePrices } from "@/lib/live-prices";
 import type { Prices } from "@/lib/types";
 import { useI18n } from "./Providers";
@@ -25,7 +25,8 @@ export function PriceTicker({ initial }: { initial: Prices | null }) {
       key: `k${k.karat}`,
       name: fmt(t.product.karat, { k: k.karat }),
       value: poundsParts(k.buyPiastres).full,
-      pct: k.changePct,
+      // The same figure as the prices page: the change since the last update (PG-02).
+      pct: sinceUpdatePct(k),
     })),
     ...(prices?.units ?? []).map((u) => ({
       key: u.unit,
