@@ -37,6 +37,10 @@ Prices are never trusted from the browser: the cart holds product ids and quanti
 
 The contract with the backend, the acceptance criteria and the edge cases are in `docs/SPEC.md` at the project root.
 
+## Edge cache for pictures (Cloudflare)
+
+OpenNext's image handler caches nothing: each view of a `/_next/image` picture fetched the original from the backend and re-encoded it (0.5 to 3 s), which made up most of a product page's LCP. `wrangler.jsonc` therefore starts `cloudflare/worker.mjs`, which wraps OpenNext's Worker and keeps each answer in Cloudflare's cache, one entry per picture, width and format (`cloudflare/image-cache.mjs`). Answers carry `X-GG-Image-Cache: HIT` or `MISS`; nothing else is cached. A picture that changes gets a new address (its id is in the file name), so no purge is needed.
+
 ## Deploying to Hostinger
 
 Hostinger's build servers cannot compile Next 16 (their GLIBC is 2.28), so the app is uploaded ready-made. On a Linux machine with Docker (the VPS will do), from a checkout or an exported `git archive` of `master`:

@@ -14,6 +14,8 @@ import { Button } from "./controls";
 export function ProductGallery({ imageIds, srcs, name, alts }: { imageIds: number[]; srcs: string[]; name: string; alts?: string[] }) {
   const { t } = useI18n();
   const [shown, setShown] = useState(imageIds[0]);
+  // The first photo is the page's LCP: it appears at once. Only a photo the visitor picks fades in.
+  const [picked, setPicked] = useState(false);
   const alt = alts?.[imageIds.indexOf(shown)] ?? name;
   const src = (imageId: number) => srcs[imageIds.indexOf(imageId)];
 
@@ -21,7 +23,7 @@ export function ProductGallery({ imageIds, srcs, name, alts }: { imageIds: numbe
     <div className="pdp-gallery">
       <div className="pdp-frame">
         {/* keyed, so a newly chosen photo fades in rather than swapping in place */}
-        <Image key={shown} className="pdp-photo" src={src(shown)} alt={alt} width={720} height={720} sizes="(max-width: 900px) 100vw, 510px" loading="eager" fetchPriority="high" />
+        <Image key={shown} className={picked ? "pdp-photo fade" : "pdp-photo"} src={src(shown)} alt={alt} width={720} height={720} sizes="(max-width: 900px) 100vw, 510px" loading="eager" fetchPriority="high" />
 
       </div>
       {imageIds.length > 1 ? (
@@ -33,8 +35,8 @@ export function ProductGallery({ imageIds, srcs, name, alts }: { imageIds: numbe
               className={`pdp-thumb${imageId === shown ? " on" : ""}`}
               aria-pressed={imageId === shown}
               aria-label={fmt(t.product.photo, { n: index + 1 })}
-              onPointerDown={() => setShown(imageId)}
-              onClick={() => setShown(imageId)}
+              onPointerDown={() => { setPicked(true); setShown(imageId); }}
+              onClick={() => { setPicked(true); setShown(imageId); }}
             >
               <Image src={src(imageId)} alt={alts?.[index] ?? name} width={120} height={120} sizes="76px" loading="lazy" />
             </Button>
