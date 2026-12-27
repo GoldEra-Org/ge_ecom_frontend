@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/privacy"
   const { locale, query } = await routeParams(params);
   if (!hasLocale(locale)) return {};
   const t = await getTexts(locale);
-  return seoMetadata({ locale, query, path: "/privacy", type: "static", entryType: "static", key: "privacy", vars: { ...priceVars(null, locale), name: t.seoNames.privacy } });
+  return seoMetadata({ locale, query, path: "/privacy", type: "static", entryType: "static", key: "privacy", vars: { ...priceVars(null, locale), name: t.seoNames.privacy }, defaults: { description: t.seoDefaults.privacy } });
 }
 
 // The legal text has not been written yet; the page says so in the prototype's own "to confirm" style.

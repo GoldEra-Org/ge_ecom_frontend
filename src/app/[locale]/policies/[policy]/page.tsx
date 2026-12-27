@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/policies
   const { locale, query, policy } = await routeParams(params);
   if (!hasLocale(locale) || !isPolicy(policy)) return {};
   const t = await getTexts(locale);
-  return contentMetadata(locale, query, POLICIES[policy], `/policies/${policy}`, t.seoNames[policy]);
+  return contentMetadata(locale, query, POLICIES[policy], `/policies/${policy}`, t.seoNames[policy], t.seoDefaults[policy]);
 }
 
 export default async function PolicyPage({ params }: PageProps<"/[locale]/policies/[policy]">) {

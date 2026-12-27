@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shop">):
   const [t, prices] = await Promise.all([getTexts(locale), getPricesOrNull()]);
   const preset = presetName(presetOf(queryRecord(query)), t);
   // A preset or filter (?m=, ?w=, ?c=) is noindex with a self canonical (IDX-07, in pageMetadata).
-  return seoMetadata({ locale, query, path: "/shop", type: "static", entryType: "static", key: "shop", vars: { ...priceVars(prices, locale), name: preset ?? t.seoNames.shop } });
+  return seoMetadata({ locale, query, path: "/shop", type: "static", entryType: "static", key: "shop", vars: { ...priceVars(prices, locale), name: preset ?? t.seoNames.shop }, defaults: { description: t.seoDefaults.shop } });
 }
 
 export default async function ShopPage({ params }: PageProps<"/[locale]/shop">) {

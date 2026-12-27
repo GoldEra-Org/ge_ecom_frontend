@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/making-c
   const { locale, query } = await routeParams(params);
   if (!hasLocale(locale)) return {};
   const [t, prices] = await Promise.all([getTexts(locale), getPricesOrNull()]);
-  return seoMetadata({ locale, query, path: "/making-charges", type: "static", entryType: "static", key: "making-charges", vars: { ...priceVars(prices, locale), name: t.seoNames.makingCharges } });
+  return seoMetadata({ locale, query, path: "/making-charges", type: "static", entryType: "static", key: "making-charges", vars: { ...priceVars(prices, locale), name: t.seoNames.makingCharges }, defaults: { description: t.seoDefaults.makingCharges } });
 }
 
 export default async function MakingChargesPage({ params }: PageProps<"/[locale]/making-charges">) {

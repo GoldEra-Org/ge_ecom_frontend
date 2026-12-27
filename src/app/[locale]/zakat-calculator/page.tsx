@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/zakat-ca
     entryType: "static",
     key: "zakat-calculator",
     vars: { ...vars, name: fmt(t.seoNames.zakat, { year: vars.year }) },
+    defaults: { description: t.seoDefaults.zakat },
   });
 }
 
