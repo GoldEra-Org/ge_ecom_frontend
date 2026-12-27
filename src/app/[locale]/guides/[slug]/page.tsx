@@ -8,12 +8,13 @@ import { articleBody, articleTitle, guidePath } from "@/components/home-sections
 import { EntryFaq, EntryHeadCode, entryH1, JsonLd } from "@/components/seo-blocks";
 import { fmt, hasLocale } from "@/i18n";
 import { withHeadingIds } from "@/lib/toc";
-import { cairoDate } from "@/lib/format";
+import { cairoDate, pounds, productName } from "@/lib/format";
 import { articleBodyHtml, articleImage } from "@/lib/images";
 import { SITE_URL, absoluteUrl, breadcrumbList, routeParams, siteImage } from "@/lib/seo";
 import { getArticleBySlug, getBusiness, getSeoEntry, priceVars } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
-import { getArticle, getArticles } from "@/lib/server-api";
+import { getArticle, getArticles, getProducts } from "@/lib/server-api";
+import { relatedPieces } from "@/lib/related";
 import { getTexts } from "@/lib/site-texts";
 import type { Article } from "@/lib/types";
 
@@ -62,7 +63,13 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guides/
   const article = await findGuide(slug);
   if (!article) notFound();
   const key = article.slug || String(article.id);
-  const [t, entry, business] = await Promise.all([getTexts(locale), getSeoEntry("guide", key), getBusiness()]);
+  const [t, entry, business, catalogue] = await Promise.all([getTexts(locale), getSeoEntry("guide", key), getBusiness(), getProducts().catch(() => [])]);
+  // The date of the last edit (PG-12): shown when it falls on a later day than the publication, and the
+  // article data's dateModified is the latest of the edit and the SEO entry's own.
+  const day = (value: string) => cairoDate(value, "en");
+  const edited = article.updatedAt && day(article.updatedAt) !== day(article.publishedAt) && article.updatedAt > article.publishedAt ? article.updatedAt : null;
+  const modified = [article.publishedAt, article.updatedAt, entry?.updatedAt].filter((v): v is string => Boolean(v)).sort().pop() ?? article.publishedAt;
+  const pieces = relatedPieces(catalogue);
   const title = articleTitle(article, locale);
   const brand = { "@type": "Organization", name: business.siteName[locale], url: SITE_URL };
   // NAV-04: a table of contents from the body's h2 headings, a byline, and links on to the main pages.
@@ -78,7 +85,7 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guides/
             "@type": "Article",
             headline: title,
             datePublished: article.publishedAt,
-            dateModified: entry?.updatedAt && entry.updatedAt > article.publishedAt ? entry.updatedAt : article.publishedAt,
+            dateModified: modified,
             inLanguage: locale === "ar" ? "ar-EG" : "en",
             mainEntityOfPage: absoluteUrl(locale, guidePath(article)),
             ...(article.imageIds[0] ? { image: [SITE_URL + articleImage(article, article.imageIds[0])] } : {}),
@@ -101,6 +108,12 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guides/
             <h1>{entryH1(entry, locale, title)}</h1>
             <p className="art-byline">
               {fmt(t.articles.by, { name: business.siteName[locale] })} · <time dateTime={article.publishedAt}>{cairoDate(article.publishedAt, locale)}</time>
+              {edited ? (
+                <>
+                  {" · "}
+                  <time dateTime={edited}>{fmt(t.articles.updated, { date: cairoDate(edited, locale) })}</time>
+                </>
+              ) : null}
             </p>
             {body.headings.length >= 2 ? (
               <nav className="art-toc" aria-label={t.articles.toc}>
@@ -117,6 +130,22 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/guides/
             {/* Images live inline inside the body; no separate gallery, so nothing shows twice. */}
             {/* Body is sanitized on the server (fixed tag/style allowlist); safe to render. */}
             <div className="art-html" dangerouslySetInnerHTML={{ __html: body.html }} />
+            {pieces.length ? (
+              <section className="art-related" aria-label={t.articles.products}>
+                <h2>{t.articles.products}</h2>
+                <div className="brands weight-tiles">
+                  {pieces.map((p) => (
+                    <Link className="brand-card" key={p.id} href={localePath(locale, `/shop/${p.slug}`)}>
+                      <b>{productName(p, locale)}</b>
+                      <span>
+                        {pounds(p.pricePiastres)} {t.product.egp}
+                        {p.inStock === false ? ` · ${t.weight.outOfStock}` : ""}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ) : null}
             <nav className="art-related" aria-label={t.articles.related}>
               <h2>{t.articles.related}</h2>
               <ul>

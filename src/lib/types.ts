@@ -221,6 +221,8 @@ export type Article = {
   bodyEn: string;
   bodyAr: string;
   publishedAt: string;
+  /** When it was last edited; absent on an older backend. */
+  updatedAt?: string;
   imageIds: number[];
   /** The same pictures as public file names (MED-03): `/images/articles/<file>`; absent on an older backend. */
   imageFiles?: string[];
