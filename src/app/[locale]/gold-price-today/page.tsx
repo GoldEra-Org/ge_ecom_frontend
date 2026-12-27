@@ -29,12 +29,11 @@ export default async function GoldPricesPage({ params }: PageProps<"/[locale]/go
   const { locale } = await routeParams(params);
   if (!hasLocale(locale)) notFound();
   // No catch: if the prices cannot be loaded, error.tsx offers a retry.
-  const [t, entry, prices, history, silverHistory, products] = await Promise.all([
+  const [t, entry, prices, history, products] = await Promise.all([
     getTexts(locale),
     getSeoEntry("static", "gold-price-today"),
     getPrices(),
     getPriceHistory("gold", 30),
-    getPriceHistory("silver", 30),
     getProducts(),
   ]);
   const weights = (await getWeightList(products))
@@ -65,7 +64,6 @@ export default async function GoldPricesPage({ params }: PageProps<"/[locale]/go
       <GoldPricesView
         initial={prices}
         history={history}
-        silverHistory={silverHistory}
         products={products}
         h1={name}
         intro={<EntryIntro entry={entry} locale={locale} />}
