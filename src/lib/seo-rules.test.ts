@@ -97,6 +97,14 @@ describe("templates (DSH-02)", () => {
     expect(tpl.title).not.toBe(seoTexts(input({ type: "home", path: "/" })).title);
   });
 
+  it("a title saved in the dashboard may use the variables, so a year in it stays current", () => {
+    const text = seoTexts(input({ vars: { name: "x", year: "2026", price_buy: "71,640" }, entry: entry({ title: L("", "Gold zakat calculator {year} | {site}"), description: L("", "Valued at EGP {price_buy} per gram.") }) }));
+    expect(text.title).toBe("Gold zakat calculator 2026 | GoldGram");
+    expect(text.description).toBe("Valued at EGP 71,640 per gram.");
+    // Without braces nothing changes, and a saved text is still never replaced by the template.
+    expect(seoTexts(input({ entry: entry({ title: L("", "My own title | GoldGram") }) })).title).toBe("My own title | GoldGram");
+  });
+
   it("titles and descriptions stay within their lengths, cut cleanly", () => {
     const long = seoTexts(input({ vars: { name: "A very long product name that goes on and on and on and keeps going forever and ever" } }));
     expect(long.title.length).toBeLessThanOrEqual(70);
