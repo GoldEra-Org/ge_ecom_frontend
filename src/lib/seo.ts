@@ -280,7 +280,21 @@ export function resolveTemplate(template: string, vars: Record<string, string | 
 }
 
 export const TITLE_MAX = 70;
-export const DESCRIPTION_MAX = 160;
+/** 155: what search results show of a description on a phone; the rule of DSH-02 is a whole sentence within it. */
+export const DESCRIPTION_MAX = 155;
+
+/**
+ * A description cut to fit: at the end of a sentence when one ends in the second half of the room,
+ * so the snippet is never a cut sentence; else at a word boundary. A full stop inside a number
+ * (2.5, 1,234.50) is not a sentence end.
+ */
+export function trimDescription(text: string, max: number): string {
+  const line = oneLine(text);
+  if (line.length <= max) return line;
+  let end = -1;
+  for (const match of line.slice(0, max + 1).matchAll(/[.!?؟][)"”»]?(?=\s|$)/g)) end = match.index + match[0].length;
+  return end >= Math.floor(max / 2) ? line.slice(0, end) : trimAtWord(line, max);
+}
 
 export type PageSeoInput = {
   locale: Locale;
@@ -301,6 +315,8 @@ export type PageSeoInput = {
   ogType?: "website" | "article";
   /** Out of the index whatever the entry says (an empty listing, a private page). */
   noindex?: boolean;
+  /** The page's own default description, used when its entry has none: before the page type's template. */
+  defaults?: { description?: string };
 };
 
 /** The texts a page shows in search: the entry's own, else the template's, trimmed (DSH-01/02). */
@@ -314,7 +330,8 @@ export function seoTexts(input: PageSeoInput): { title: string; description: str
   // "Gold zakat calculator {year}" stays current without a yearly edit.
   const own = (text: string | undefined) => (text?.includes("{") ? resolveTemplate(text, vars) : text);
   const title = trimAtWord(own(entry?.title?.[locale]) || resolveTemplate(template.title, vars), TITLE_MAX) + suffix;
-  const description = trimAtWord(own(entry?.description?.[locale]) || resolveTemplate(template.description, vars), DESCRIPTION_MAX);
+  const fallback = input.defaults?.description ? resolveTemplate(input.defaults.description, vars) : "";
+  const description = trimDescription(own(entry?.description?.[locale]) || fallback || resolveTemplate(template.description, vars), DESCRIPTION_MAX);
   return { title, description };
 }
 

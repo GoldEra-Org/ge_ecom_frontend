@@ -8,7 +8,7 @@ import { getTexts } from "@/lib/site-texts";
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale, query } = await routeParams(params);
   if (!hasLocale(locale)) return {};
-  return contentMetadata(locale, query, "about", "/about", (await getTexts(locale)).seoNames.about);
+  return contentMetadata(locale, query, "about", "/about", (await getTexts(locale)).seoNames.about, (await getTexts(locale)).seoDefaults.about);
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {

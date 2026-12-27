@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/brands">
   const { locale, query } = await routeParams(params);
   if (!hasLocale(locale)) return {};
   const t = await getTexts(locale);
-  return seoMetadata({ locale, query, path: "/brands", type: "static", entryType: "static", key: "brands", vars: { ...priceVars(null, locale), name: t.brands.title } });
+  return seoMetadata({ locale, query, path: "/brands", type: "static", entryType: "static", key: "brands", vars: { ...priceVars(null, locale), name: t.brands.title }, defaults: { description: t.seoDefaults.brands } });
 }
 
 export default async function BrandsPage({ params }: PageProps<"/[locale]/brands">) {

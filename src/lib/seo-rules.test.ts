@@ -20,6 +20,7 @@ import {
   resolveTemplate,
   robotsTxt,
   seoTexts,
+  trimDescription,
   trimAtWord,
   utilityMetadata,
   webPageJsonLd,
@@ -103,6 +104,25 @@ describe("templates (DSH-02)", () => {
     expect(text.description).toBe("Valued at EGP 71,640 per gram.");
     // Without braces nothing changes, and a saved text is still never replaced by the template.
     expect(seoTexts(input({ entry: entry({ title: L("", "My own title | GoldGram") }) })).title).toBe("My own title | GoldGram");
+  });
+
+  it("a page's own default description stands in for the type's template, after the entry", () => {
+    const withDefault = (over = {}) => input({ defaults: { description: "A description written for this page alone." }, ...over });
+    expect(seoTexts(withDefault()).description).toBe("A description written for this page alone.");
+    expect(seoTexts(withDefault({ entry: entry({ description: L("", "The entry's own.") }) })).description).toBe("The entry's own.");
+    expect(seoTexts(input()).description).toContain("EGP 71,640");
+  });
+
+  it("a description too long ends on a whole sentence, never a cut one (DSH-02)", () => {
+    const text = "Today's 24K gold price per gram is EGP 6,500 to buy and EGP 6,457.10 to sell back in the app. Updated 22 December, Cairo time, with 21K, 18K, the gold pound and the ounce too.";
+    const cut = trimDescription(text, 155);
+    expect(cut).toBe("Today's 24K gold price per gram is EGP 6,500 to buy and EGP 6,457.10 to sell back in the app.");
+    expect(cut.length).toBeLessThanOrEqual(155);
+    // A decimal point is not a sentence end; with no early full stop it falls back to a word boundary.
+    const noStop = trimDescription("Gold bars from a quarter gram to a kilo at 2.5 percent less than the shop across town, delivered sealed and insured to your door in every governorate of Egypt", 100);
+    expect(noStop.endsWith(" ")).toBe(false);
+    expect(noStop.length).toBeLessThanOrEqual(100);
+    expect(trimDescription("Short one.", 155)).toBe("Short one.");
   });
 
   it("titles and descriptions stay within their lengths, cut cleanly", () => {

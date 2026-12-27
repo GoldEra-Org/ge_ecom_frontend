@@ -12,7 +12,7 @@ import { getTexts } from "@/lib/site-texts";
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale, query } = await routeParams(params);
   if (!hasLocale(locale)) return {};
-  return contentMetadata(locale, query, "contact", "/contact", (await getTexts(locale)).seoNames.contact);
+  return contentMetadata(locale, query, "contact", "/contact", (await getTexts(locale)).seoNames.contact, (await getTexts(locale)).seoDefaults.contact);
 }
 
 // The contact page (PG-15): every way to reach us from the business details, and the store (SCH-04).
