@@ -20,7 +20,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
   if (!hasLocale(locale)) notFound();
   const t = await getTexts(locale);
   return (
-    <PlainPage title={t.legal.privacyTitle}>
+    <PlainPage title={t.legal.privacyTitle} crumbs={{ locale, label: t.pdp.breadcrumb, items: [{ name: t.pdp.home, path: "/" }, { name: t.legal.privacyTitle, path: "/privacy" }] }}>
       <p>
         <span className="tbc">{t.legal.pending}</span>
       </p>

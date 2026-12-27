@@ -11,6 +11,7 @@ import { getTexts } from "@/lib/site-texts";
 import { getPricesOrNull, getProducts } from "@/lib/server-api";
 import { getSeoEntry, priceVars } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EntryFaq, EntryHeadCode, entryH1, EntryIntro } from "@/components/seo-blocks";
 import { mergeBars } from "@/lib/shop-links";
 import { LISTS } from "@/lib/analytics";
@@ -65,7 +66,9 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop">) 
 
       <div className="band-off">
         <div className="wrap">
-          <section style={{ paddingTop: "var(--s8)" }}>
+          {/* NAV-02 / SCH-03: Home › Shop, as on the category pages. */}
+          <Breadcrumbs locale={locale} label={t.pdp.breadcrumb} items={[{ name: t.pdp.home, path: "/" }, { name: entry?.breadcrumbLabel?.[locale] || t.nav.shop, path: "/shop" }]} />
+          <section style={{ paddingTop: "var(--s4)" }}>
             {selection ? (
               <div className="shop-preset">
                 <h1>{selection}</h1>

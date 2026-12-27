@@ -19,7 +19,7 @@ import { descriptionText, isHtmlDescription } from "@/lib/description";
 import { SITE_URL, absoluteUrl, breadcrumbList, jsonLd, productJsonLd, routeParams } from "@/lib/seo";
 import { cairoToday, egp, getBusiness, getSeoEntry, getWeightList, isBar, priceVars } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
-import { filterPath } from "@/lib/shop-links";
+import { CATEGORY_URLS, filterPath, mergeBars } from "@/lib/shop-links";
 import type { Product } from "@/lib/types";
 import { getTexts } from "@/lib/site-texts";
 import { getPricesOrNull, getProducts } from "@/lib/server-api";
@@ -120,6 +120,13 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/shop/
   const shop = localePath(locale, `/shop`);
   const buyback = buybackPiastres(p, prices);
   const kindPath = filterPath(p.category);
+  // The trail step is named as the page it links to (NAV-02): that page's breadcrumb label from the SEO
+  // panel when it has one, else its category's name. A small bar (category "ingot") lives on the Bars
+  // page, so it reads as Bars there, not "Small bars".
+  const merged = mergeBars(await getProducts()).find((x) => x.id === p.id) ?? p;
+  const kindKey = kindPath.slice(1);
+  const kindEntry = kindKey in CATEGORY_URLS ? await getSeoEntry("category", kindKey) : null;
+  const trailKind = kindEntry?.breadcrumbLabel?.[locale] || (locale === "ar" ? merged.categoryNameAr : merged.categoryNameEn) || null;
   // A bar's trail has its weight page as a step too (NAV-02): Bars / 10 grams / the bar.
   const weight = isBar(p) ? (await getWeightList(await getProducts())).find((w) => w.grams === p.weightGrams) : undefined;
 
@@ -162,7 +169,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/shop/
             breadcrumbList([
               { name: t.pdp.home, path: "/", locale },
               { name: t.nav.shop, path: "/shop", locale },
-              ...(kind ? [{ name: kind, path: kindPath, locale }] : []),
+              ...(trailKind ? [{ name: trailKind, path: kindPath, locale }] : []),
               ...(weight ? [{ name: weight.label[locale], path: `/gold-bars/${weight.slug}`, locale }] : []),
               { name: entry?.breadcrumbLabel?.[locale] || name, path: `/shop/${p.slug}`, locale },
             ]),
@@ -179,10 +186,10 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/shop/
             <Link href={localePath(locale, ``)}>{t.pdp.home}</Link>
             <span aria-hidden="true">/</span>
             <Link href={shop}>{t.nav.shop}</Link>
-            {kind ? (
+            {trailKind ? (
               <>
                 <span aria-hidden="true">/</span>
-                <Link href={localePath(locale, kindPath)}>{kind}</Link>
+                <Link href={localePath(locale, kindPath)}>{trailKind}</Link>
               </>
             ) : null}
             {weight ? (

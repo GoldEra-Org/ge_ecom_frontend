@@ -20,7 +20,7 @@ export default async function TermsPage({ params }: PageProps<"/[locale]/terms">
   if (!hasLocale(locale)) notFound();
   const t = await getTexts(locale);
   return (
-    <PlainPage title={t.legal.termsTitle}>
+    <PlainPage title={t.legal.termsTitle} crumbs={{ locale, label: t.pdp.breadcrumb, items: [{ name: t.pdp.home, path: "/" }, { name: t.legal.termsTitle, path: "/terms" }] }}>
       <p>
         <span className="tbc">{t.legal.pending}</span>
       </p>
