@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SiteHeader } from "@/components/header-client";
 import { EntryFaq, EntryHeadCode, entryH1, EntryIntro, JsonLd } from "@/components/seo-blocks";
 import { ShopGrid } from "@/components/ShopGrid";
@@ -118,13 +119,7 @@ export default async function CategoryPage({ params }: PageProps<"/[locale]/[cat
       <SiteHeader />
       <div className="band-off">
         <div className="wrap">
-          <nav className="pr-crumb" aria-label={t.pdp.breadcrumb}>
-            <Link href={localePath(locale, "")}>{trail[0].name}</Link>
-            <span aria-hidden="true">›</span>
-            <Link href={localePath(locale, "/shop")}>{trail[1].name}</Link>
-            <span aria-hidden="true">›</span>
-            <span aria-current="page">{trail[2].name}</span>
-          </nav>
+          <Breadcrumbs locale={locale} label={t.pdp.breadcrumb} items={trail} withSchema={false} />
           <section style={{ paddingTop: "var(--s4)" }}>
             <ShopGrid
               products={all}
