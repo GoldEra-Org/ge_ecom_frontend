@@ -839,6 +839,7 @@ html[lang|="ar"] .pr-table thead th{ font-size:12.5px; letter-spacing:0; }
 .pr-history{ margin-top:var(--s4); }
 .pr-history summary{ cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--navy-deep); font-weight:600; }
 .pr-stale{ color:var(--gold-d); }
+.pr-table td.pr-text{ font-family:var(--font-body); text-align:start; }
 .pr-crumb + .pr-head{ padding-top:var(--s2); }
 .pr-head .pr-summary{ font-size:16px; line-height:1.7; color:var(--ink); max-width:62ch; }
 .pr-summary b{ font:600 1.06em var(--font-num); color:var(--navy-deep); white-space:nowrap; }
