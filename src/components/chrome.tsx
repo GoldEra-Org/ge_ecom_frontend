@@ -193,7 +193,7 @@ export async function Footer({ t, locale }: { t: Dict; locale: Locale }) {
     {
       title: t.footer.shop,
       // The same kinds, names and links as the header's Shop menu.
-      links: SHOP_LINKS.map((link) => [t.nav[link.label], to(link.path)]),
+      links: [...SHOP_LINKS.map((link): [string, string] => [t.nav[link.label], to(link.path)]), [t.footer.brands, to("/brands")]],
     },
     {
       title: t.footer.services,

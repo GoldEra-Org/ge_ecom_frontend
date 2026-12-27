@@ -160,7 +160,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="band-white">
         <div className="wrap">
           <Reveal as="section" id="brands">
-            <h2 className="ask">{t.brands.title}</h2>
+            {/* NAV-04: the heading leads to the list of all brands. */}
+            <h2 className="ask"><Link href={localePath(locale, "/brands")}>{t.brands.title}</Link></h2>
             <BrandsStrip products={products} locale={locale} t={t} />
           </Reveal>
         </div>

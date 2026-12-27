@@ -210,7 +210,12 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/shop/
             )}
 
             <div className="pdp-info">
-              {maker ? <p className="pdp-maker">{fmt(t.pdp.by, { maker })}</p> : null}
+              {maker ? (
+                <p className="pdp-maker">
+                  {/* NAV-04: the brand name leads to its brand page, so no brand page is an orphan. */}
+                  {t.pdp.by.split("{maker}").flatMap((part, i) => (i === 0 ? [part] : [p.manufacturerSlug ? <Link key="maker" href={localePath(locale, `/brands/${p.manufacturerSlug}`)}>{maker}</Link> : maker, part]))}
+                </p>
+              ) : null}
               <h1 className="pdp-name">{entryH1(entry, locale, name)}</h1>
               <p className="pdp-sub">{productSub(p, t)}</p>
               <PdpPrice product={p} prices={prices} />
