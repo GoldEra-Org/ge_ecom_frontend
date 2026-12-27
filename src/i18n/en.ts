@@ -861,6 +861,16 @@ export const en = {
     others: "Other weights",
     all: "All gold bars",
   },
+  categoryTable: {
+    barsTitle: "Gold bar prices by weight and brand",
+    coinsTitle: "Gold pound prices by brand",
+    product: "Piece",
+    brand: "Brand",
+    weight: "Weight",
+    karat: "Karat",
+    price: "Price (EGP)",
+    note: "The price is the total, making charge included, at today's gold price.",
+  },
   pages: {
     aboutTitle: "About GoldGram",
     aboutText: "GoldGram makes owning gold simple, secure and open to everyone: certified bars and coins from licensed makers, at today's published price, invoiced in your name.",

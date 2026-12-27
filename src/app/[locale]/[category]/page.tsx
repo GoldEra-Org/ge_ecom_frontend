@@ -12,9 +12,11 @@ import { isSilver } from "@/lib/kinds";
 import { breadcrumbList, itemListJsonLd, routeParams } from "@/lib/seo";
 import { getSeoEntry, getWeightList, isBar, priceVars, type Weight } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
-import { getPricesOrNull, getProducts } from "@/lib/server-api";
+import { getArticles, getPricesOrNull, getProducts } from "@/lib/server-api";
 import { CATEGORY_URLS, mergeBars, SHOP_LINKS, SILVER } from "@/lib/shop-links";
 import { getTexts } from "@/lib/site-texts";
+import { ArticleCards } from "@/components/home-sections";
+import { CategoryPriceTable } from "@/components/CategoryPriceTable";
 import type { Product } from "@/lib/types";
 
 /** The page's pieces: silver by its metal, else those of any of the page's category slugs. */
@@ -94,6 +96,12 @@ export default async function CategoryPage({ params }: PageProps<"/[locale]/[cat
   const products = pick(raw, slugs);
   const bars = category === "gold-bars" ? raw.filter(isBar) : [];
   const weights = category === "gold-bars" ? await getWeightList(raw) : [];
+  // The price table (PG-03 / PG-05): bars by weight, coins by size so the brands sit side by side, cheapest first.
+  const tableRows = (category === "gold-bars" ? bars : category === "gold-coins" ? products.filter((p) => !isSilver(p)) : [])
+    .slice()
+    .sort((a, b) => (category === "gold-coins" ? b.weightGrams - a.weightGrams : a.weightGrams - b.weightGrams) || a.pricePiastres - b.pricePiastres);
+  // The bars hub links 2-3 guides (PG-03); none when the guides cannot be read, never a failed page.
+  const guides = category === "gold-bars" ? (await getArticles().catch(() => [])).slice(0, 3) : [];
   // The menu links every one of these pages, so each stays up (its filter empty) with none on sale.
   const name = entryH1(entry, locale, pageName(t, locale, category, slugs, mergeBars(products)));
   // The grid gets every piece, with all the shop's filters, and starts on this page's own: the
@@ -129,6 +137,16 @@ export default async function CategoryPage({ params }: PageProps<"/[locale]/[cat
               intro={<EntryIntro entry={entry} locale={locale} />}
               before={<WeightTiles weights={weights} bars={bars} locale={locale} t={t} />}
             />
+            <CategoryPriceTable products={tableRows} locale={locale} t={t} title={category === "gold-coins" ? t.categoryTable.coinsTitle : t.categoryTable.barsTitle} />
+            {guides.length ? (
+              <section className="pr-sec">
+                <h2>{t.articles.title}</h2>
+                <ArticleCards articles={guides} locale={locale} t={t} />
+                <p className="pr-note">
+                  <Link className="pr-row-link" href={localePath(locale, "/guides")}>{t.articles.all}</Link>
+                </p>
+              </section>
+            ) : null}
             <EntryFaq entry={entry} locale={locale} title={t.pages.faqTitle} />
             <div className="assure">
               {t.shop.assure.map((item) => (
