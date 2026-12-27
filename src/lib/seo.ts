@@ -310,8 +310,11 @@ export function seoTexts(input: PageSeoInput): { title: string; description: str
   const template = templates[type]?.[locale] ?? DEFAULT_TEMPLATES[type][locale];
   const page = pageNumber(input.query ?? "");
   const suffix = page > 1 ? (locale === "ar" ? ` - صفحة ${page}` : ` - Page ${page}`) : "";
-  const title = trimAtWord(entry?.title?.[locale] || resolveTemplate(template.title, vars), TITLE_MAX) + suffix;
-  const description = trimAtWord(entry?.description?.[locale] || resolveTemplate(template.description, vars), DESCRIPTION_MAX);
+  // A text saved in the dashboard may use the page's variables too ({year}, {price_buy}, {site}...), so
+  // "Gold zakat calculator {year}" stays current without a yearly edit.
+  const own = (text: string | undefined) => (text?.includes("{") ? resolveTemplate(text, vars) : text);
+  const title = trimAtWord(own(entry?.title?.[locale]) || resolveTemplate(template.title, vars), TITLE_MAX) + suffix;
+  const description = trimAtWord(own(entry?.description?.[locale]) || resolveTemplate(template.description, vars), DESCRIPTION_MAX);
   return { title, description };
 }
 

@@ -311,6 +311,12 @@ export const en = {
     disclaimerTitle: "An estimate for guidance",
     disclaimer: "This calculator gives an estimate only. Rulings differ on jewellery that is worn, on debts and on other cases: consult a qualified scholar or Dar al-Ifta al-Misriyya about your own situation.",
     unavailable: "Today's prices cannot be read right now, so gold and silver cannot be valued. Please try again shortly.",
+    faq: [
+      { q: "What is the nisab for gold?", a: "The nisab is the least wealth on which zakat is due. This calculator applies {gold} g of 21K gold (about 85 g of 24K), and also shows the silver nisab of {silver} g." },
+      { q: "How much zakat is due on gold?", a: "{rate}% of the value of your zakatable wealth, once it reaches the nisab and has stayed with you for a full lunar (hijri) year." },
+      { q: "Which price values my gold?", a: "GoldGram's buy-back (sell) price per gram for each karat, at the time shown on the page: what your gold would fetch if you sold it today." },
+      { q: "Is zakat due on gold jewellery I wear?", a: "Rulings differ on jewellery that is worn, so this calculator is meant for gold kept as savings: bars, coins and jewellery kept for saving. Ask a qualified scholar or Dar al-Ifta al-Misriyya about your own case." },
+    ],
   },
   footer: {
     legal:
