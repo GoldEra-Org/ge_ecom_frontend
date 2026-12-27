@@ -103,6 +103,8 @@ export const ar: Dict = {
     by: "بقلم فريق {name}",
     toc: "في هذا الدليل",
     related: "اقرأ أيضًا",
+    updated: "آخر تحديث {date}",
+    products: "ذهب يستحق النظر",
     links: [["سعر الذهب اليوم", "/gold-price-today"], ["سبائك الذهب", "/gold-bars"], ["الجنيهات الذهب", "/gold-coins"], ["المصنعية", "/making-charges"], ["حاسبة الزكاة", "/zakat-calculator"], ["الأسئلة الشائعة", "/faq"]] as [string, string][],
   },
 

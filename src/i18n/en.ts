@@ -101,6 +101,8 @@ export const en = {
     by: "By the {name} team",
     toc: "In this guide",
     related: "Useful next",
+    updated: "Updated {date}",
+    products: "Gold to look at",
     links: [["Gold price today", "/gold-price-today"], ["Gold bars", "/gold-bars"], ["Gold coins", "/gold-coins"], ["Making charges", "/making-charges"], ["Zakat calculator", "/zakat-calculator"], ["Questions and answers", "/faq"]] as [string, string][],
   },
 
