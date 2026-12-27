@@ -47,7 +47,6 @@ function dailyLast(points: PriceHistory["points"]): PriceHistory["points"] {
 export function GoldPricesView({
   initial,
   history,
-  silverHistory,
   products: rendered,
   h1,
   intro,
@@ -57,7 +56,6 @@ export function GoldPricesView({
 }: {
   initial: Prices;
   history: PriceHistory;
-  silverHistory: PriceHistory;
   products: Product[];
   /** The SEO entry's H1, when set (DSH-01). */
   h1?: string;
@@ -84,9 +82,6 @@ export function GoldPricesView({
   const stale = publishedAt !== null && now - publishedAt.getTime() > STALE_MS;
   const goldSince = stale && prices ? changeToday(history.points, prices.master.buyPiastres, publishedAt) : null;
   const pctOf = (pct: number) => (stale ? (goldSince ?? 0) : pct);
-  // The board carries no silver percentage; compute it as the backend does for gold.
-  const silverPct = prices ? changeToday(silverHistory.points, prices.silver.buyPiastres, stale ? publishedAt! : undefined) : null;
-  const silver = silverPct === null ? null : today(silverPct);
   // Units are priced from a karat, so they move with it: the ounce with 24K, the pound with 21K.
   const unitChange = (unit: "ounce" | "pound") => pctOf(unit === "ounce" ? (k24?.changePct ?? 0) : (k21?.changePct ?? 0));
   const unitName = (u: Prices["units"][number]) => `${u.unit === "ounce" ? t.board.ounce : t.board.pound} · ${fmt(t.board.unitWeight, { w: weightText(u.weightGrams) })}`;
@@ -156,19 +151,13 @@ export function GoldPricesView({
                     </tr>
                   );
                 })}
-                <tr>
-                  <th scope="row">
-                    <Link className="pr-row-link" href={localePath(locale, `/silver-price-today`)}>
-                      {t.prices.silverCard}
-                    </Link>
-                  </th>
-                  <td>{poundsParts(prices.silver.buyPiastres).full}</td>
-                  <td>{poundsParts(prices.silver.sellPiastres).full}</td>
-                  <td className={silver ? `pr-today${silver.down ? " down" : ""}` : "pr-today none"}>{silver ? silver.text : "—"}</td>
-                </tr>
               </tbody>
             </table>
             <p className="pr-note">{t.prices.perGram} · {t.prices.goldSub}</p>
+            {/* Silver has its own page (SLV-01): one plain link here, no silver row in the gold table. */}
+            <Link className="pr-row-link" href={localePath(locale, `/silver-price-today`)}>
+              {t.prices.silverTitle}
+            </Link>
             {/* Selling back is in the app (SELL-02): the column stays, as information. */}
             <Link className="pr-row-link" href={localePath(locale, `/app`)}>
               {t.prices.sellInApp}
