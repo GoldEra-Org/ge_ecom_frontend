@@ -633,6 +633,7 @@ export const en = {
     karatsTitle: "Gold prices by karat",
     colToday: "Today",
     colSince: "Since last update",
+    sinceWord: "since last update",
     staleNote: "These are the last published prices, from {date}. Prices are updated on trading days; your final price is shown at checkout before you pay.",
     historyTable: "Daily 21K price table",
     historyDay: "Date",
@@ -653,7 +654,7 @@ export const en = {
     calcNote: "At GoldGram's price per gram. Bars and coins add their making charge.",
     calcShop: "See bars and coins",
     movementTitle: "Gold price movement in Egypt",
-    movementLine: "Today 21K moved {c21} and 24K moved {c24}.",
+    movementLine: "Since the last update, 21K moved {c21} and 24K moved {c24}.",
     buyTitle: "Buy at today's price",
     driversTitle: "What moves the gold price in Egypt?",
     drivers: [

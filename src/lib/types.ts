@@ -39,7 +39,8 @@ export interface Prices {
   master: { buyPiastres: number; spreadPiastres: number; sellPiastres: number };
   silver: { buyPiastres: number; spreadPiastres: number; sellPiastres: number };
   trading: Trading;
-  karats: { karat: Karat; buyPiastres: number; sellPiastres: number; changePct: number }[];
+  /** changePct is the change today; sinceUpdatePct the change since the last update (absent on an older backend). */
+  karats: { karat: Karat; buyPiastres: number; sellPiastres: number; changePct: number; sinceUpdatePct?: number }[];
   units: {
     unit: "ounce" | "pound";
     weightGrams: number;
