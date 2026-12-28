@@ -312,6 +312,20 @@ describe("structured data (SCH-01, 04, 05, 06, 08, 09)", () => {
     expect(store).toMatchObject({ "@type": "JewelryStore", address: { streetAddress: "Cairo Business Plaza" }, geo: { latitude: 30.01, longitude: 31.4 }, telephone: "17937" });
   });
 
+  it("the store carries the price range, the locality and its hours as times (SCH-04, GE-17 #13)", () => {
+    const branch = { address: L("القاهرة", "Cairo Business Plaza"), openingHours: L("من 11:00 صباحًا حتى 10:00 مساءً", "From 11 AM to 10 PM") };
+    const en = jewelryStoreJsonLd(business(branch), "en");
+    expect(en).toMatchObject({ priceRange: "$$$", address: { addressLocality: "New Cairo", addressCountry: "EG" } });
+    expect(en?.openingHoursSpecification).toEqual([
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "11:00", closes: "22:00" },
+    ]);
+    // The free-text field is gone: the times are structured.
+    expect(en).not.toHaveProperty("openingHours");
+    expect(jewelryStoreJsonLd(business(branch), "ar")?.address).toMatchObject({ addressLocality: "القاهرة الجديدة" });
+    // With the hours text cleared in the dashboard, no hours are claimed.
+    expect(jewelryStoreJsonLd(business({ ...branch, openingHours: L("", "") }), "en")).not.toHaveProperty("openingHoursSpecification");
+  });
+
   it("MobileApplication only with a store URL, free, with no ratings", () => {
     expect(mobileAppJsonLd(business(), "en")).toBeNull();
     const app = mobileAppJsonLd(business({ googlePlayUrl: "https://play.google.com/store/apps/details?id=x" }), "en");
