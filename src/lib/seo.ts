@@ -537,6 +537,19 @@ export function organizationJsonLd(b: Business, locale: Locale) {
 }
 
 /**
+ * What the dashboard has no field for, confirmed by the client (GE-17 #13): the price range, the
+ * locality of the branch, and the opening hours as times. The hours text itself is the dashboard's
+ * (Settings > Site); the schema carries these times only while that text is filled in.
+ */
+const STORE = {
+  priceRange: "$$$",
+  locality: { ar: "القاهرة الجديدة", en: "New Cairo" },
+  opens: "11:00",
+  closes: "22:00",
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+} as const;
+
+/**
  * JewelryStore (SCH-04) for the home and contact pages, only once the branch address is set:
  * an empty address means the dashboard has not confirmed it, and no store is claimed.
  */
@@ -552,12 +565,12 @@ export function jewelryStoreJsonLd(b: Business, locale: Locale) {
     name: b.siteName[locale],
     url: SITE_URL,
     image: siteImage(b.defaultOgImageUrl || b.logoPngUrl) || `${SITE_URL}/logo.png`,
-    address: { "@type": "PostalAddress", streetAddress: address, addressCountry: "EG" },
+    address: { "@type": "PostalAddress", streetAddress: address, addressLocality: STORE.locality[locale], addressCountry: "EG" },
     ...(b.mapLat && b.mapLng && Number.isFinite(lat) && Number.isFinite(lng) ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } } : {}),
     ...(b.hotline ? { telephone: b.hotline } : {}),
     ...(b.mapUrl ? { hasMap: b.mapUrl } : {}),
-    ...(hours ? { openingHours: hours } : {}),
-    priceRange: "EGP",
+    ...(hours ? { openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: STORE.days, opens: STORE.opens, closes: STORE.closes }] } : {}),
+    priceRange: STORE.priceRange,
   };
 }
 
