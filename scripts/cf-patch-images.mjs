@@ -4,7 +4,7 @@
 // addresses to the backend instead: /images/* and the id addresses /api/products/<id>/images/<n>
 // and /api/articles/<id>/images/<n> (the cart and checkout still use these; next.config.ts allows them).
 // Without it those come back 404 from ASSETS and /_next/image answers "upstream response is invalid".
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 
 const file = ".open-next/cloudflare/images.js";
 const before = "imageResponse = await env.ASSETS.fetch(absoluteURL);";
@@ -21,3 +21,16 @@ const qCount = source.split(qBefore).length - 1;
 if (qCount === 0) throw new Error(`cf-patch-images: quality pattern not found in ${file} (OpenNext changed?)`);
 writeFileSync(file, source.replaceAll(before, after).replaceAll(qBefore, qAfter));
 console.log(`cf-patch-images: patched ${count} source fetch(es) and ${qCount} quality setting(s) in ${file}`);
+
+// Resized pictures are kept in Cloudflare's cache (scripts/cf-image-cache.mjs).
+const worker = ".open-next/worker.js";
+const callBefore = "return await handleImageRequest(url, request.headers, env);";
+const callAfter = "return await cachedImageResponse(url, request, env, ctx, handleImageRequest);";
+const workerSource = readFileSync(worker, "utf8");
+if (workerSource.split(callBefore).length !== 2) throw new Error(`cf-patch-images: image call not found once in ${worker} (OpenNext changed?)`);
+copyFileSync("scripts/cf-image-cache.mjs", ".open-next/cloudflare/image-cache.js");
+writeFileSync(
+  worker,
+  'import { cachedImageResponse } from "./cloudflare/image-cache.js";\n' + workerSource.replace(callBefore, callAfter),
+);
+console.log(`cf-patch-images: /_next/image goes through Cloudflare's cache in ${worker}`);
