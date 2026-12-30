@@ -22,7 +22,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
   const [t, business] = await Promise.all([getTexts(locale), getBusiness()]);
   const { intro, sections } = t.legal.privacy;
   return (
-    <PlainPage title={t.legal.privacyTitle} crumbs={{ locale, label: t.pdp.breadcrumb, items: [{ name: t.pdp.home, path: "/" }, { name: t.legal.privacyTitle, path: "/privacy" }] }}>
+    <PlainPage wide title={t.legal.privacyTitle} crumbs={{ locale, label: t.pdp.breadcrumb, items: [{ name: t.pdp.home, path: "/" }, { name: t.legal.privacyTitle, path: "/privacy" }] }}>
       <p>{intro}</p>
       {sections.map((section, index) => (
         <section key={section.title}>

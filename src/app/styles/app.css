@@ -62,8 +62,13 @@ html[lang|="ar"] .btn-top{ letter-spacing:0; }
 .plain-in{ max-width:620px; padding-top:var(--s12); padding-bottom:var(--s12); }
 .plain-in h1{ font-size:clamp(26px,3.4vw,38px); }
 .plain-in p{ font-size:14.5px; color:var(--muted); margin-top:var(--s2); max-width:60ch; }
-/* The privacy policy: a heading per section, then its paragraphs. */
-.plain-in h2{ font-size:19px; margin-top:var(--s8); }
+/* The privacy policy: a wider column, a heading per section, then its paragraphs. The global
+   section{ padding:96px 0 } would put a big gap between sections, so it is switched off here. */
+.plain-in--wide{ max-width:900px; padding-top:var(--s4); padding-bottom:var(--s8); }
+.plain-in--wide p{ max-width:none; font-size:15.5px; line-height:1.9; }
+.plain-in--wide section{ padding:0; }
+.plain-in--wide h2{ font-size:20px; margin-top:var(--s4); }
+.plain-in--wide h1 + p{ margin-top:var(--s3); }
 .plain-in p a{ color:var(--ink,#0e1b32); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 .plain-in .place{ width:auto; padding:14px 30px; }
 .plain-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); margin-top:var(--s4); }
