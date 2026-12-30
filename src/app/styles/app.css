@@ -62,6 +62,9 @@ html[lang|="ar"] .btn-top{ letter-spacing:0; }
 .plain-in{ max-width:620px; padding-top:var(--s12); padding-bottom:var(--s12); }
 .plain-in h1{ font-size:clamp(26px,3.4vw,38px); }
 .plain-in p{ font-size:14.5px; color:var(--muted); margin-top:var(--s2); max-width:60ch; }
+/* The privacy policy: a heading per section, then its paragraphs. */
+.plain-in h2{ font-size:19px; margin-top:var(--s8); }
+.plain-in p a{ color:var(--ink,#0e1b32); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 .plain-in .place{ width:auto; padding:14px 30px; }
 .plain-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); margin-top:var(--s4); }
 .plain-link{ font-size:12.5px; font-weight:600; color:var(--navy-deep); border-bottom:1px solid var(--gold); padding-bottom:2px; }
