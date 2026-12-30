@@ -876,6 +876,50 @@ export const en = {
     termsTitle: "Terms",
     privacyTitle: "Privacy policy",
     pending: "To confirm — the legal text is being finalised and will be published here before launch.",
+    // The privacy policy, section by section. The last section is the contact one: its text is followed by the shop's email.
+    privacy: {
+      intro:
+        "At GoldGram, we are committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, and protect your information when you visit our e-commerce store or subscribe to our gold trading application. By using our services, you consent to our collection and use of your information as described in this policy.",
+      sections: [
+        {
+          title: "Information Collection and Use",
+          text: [
+            "We may collect personal information from you when you register with us, make a purchase, or subscribe to our services. The information we may collect includes your name, email address, phone number, billing address, and payment information. We use this information to fulfill your orders, process your payments, and communicate with you about your transactions.",
+            "We also collect non-personal information such as your IP address, browser type, and operating system. This information is used to improve our website and services, and to gather analytics about our users.",
+            "We do not sell, rent, or share your personal information with third parties, except as required by law or as necessary to provide our services to you.",
+          ],
+        },
+        {
+          title: "Security",
+          text: [
+            "We take the security of your personal information seriously and have implemented measures to protect your information from unauthorized access, alteration, disclosure, or destruction. We use SSL encryption to protect your sensitive information during transmission.",
+            "However, please be aware that no security measures are perfect or impenetrable, and we cannot guarantee the security of your information.",
+          ],
+        },
+        {
+          title: "Cookies",
+          text: [
+            "Our website uses cookies to enhance your browsing experience and improve our services. Cookies are small files stored on your device that allow us to remember your preferences and analyze your usage of our website. You can control the use of cookies through your browser settings.",
+          ],
+        },
+        {
+          title: "Third-Party Links",
+          text: [
+            "Our website may contain links to third-party websites that are not under our control. We are not responsible for the privacy practices or content of these websites.",
+          ],
+        },
+        {
+          title: "Changes to this Policy",
+          text: [
+            "We may update this Privacy Policy from time to time, and any changes will be posted on this page. Your continued use of our services after any changes indicates your acceptance of the revised policy.",
+          ],
+        },
+        {
+          title: "Contact Us",
+          text: ["If you have any questions or concerns about our Privacy Policy, please contact us at"],
+        },
+      ],
+    },
   },
   errors: {
     generic: "Something went wrong. Please try again.",
