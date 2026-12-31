@@ -69,6 +69,15 @@ html[lang|="ar"] .btn-top{ letter-spacing:0; }
 .plain-in--wide section{ padding:0; }
 .plain-in--wide h2{ font-size:20px; margin-top:var(--s4); }
 .plain-in--wide h1 + p{ margin-top:var(--s3); }
+/* The text edited in the dashboard (policy-html): the editor's sub-headings, lists and quotes. */
+.plain-in--wide .policy-html > :first-child{ margin-top:var(--s3); }
+.plain-in--wide h3{ font-size:17px; margin-top:var(--s3); }
+.plain-in--wide ul,.plain-in--wide ol{ margin-top:var(--s2); padding-inline-start:var(--s4); font-size:15.5px; line-height:1.9; color:var(--muted); }
+.plain-in--wide ul{ list-style:disc; }
+.plain-in--wide ol{ list-style:decimal; }
+.plain-in--wide li{ margin-top:6px; }
+.plain-in--wide blockquote{ margin:var(--s2) 0 0; padding-inline-start:var(--s3); border-inline-start:3px solid var(--gold); color:var(--muted); }
+.plain-in--wide strong,.plain-in--wide b{ color:var(--navy-deep); font-weight:600; }
 .plain-in p a{ color:var(--ink,#0e1b32); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 .plain-in .place{ width:auto; padding:14px 30px; }
 .plain-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); margin-top:var(--s4); }

@@ -3,7 +3,7 @@ import { routeParams } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getBusiness, priceVars } from "@/lib/seo-data";
 import { seoMetadata } from "@/lib/seo-page";
-import { PlainPage } from "@/components/PlainPage";
+import { LegalPage } from "@/components/LegalPage";
 import { hasLocale } from "@/i18n";
 import { getTexts } from "@/lib/site-texts";
 
@@ -14,34 +14,42 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/privacy"
   return seoMetadata({ locale, query, path: "/privacy", type: "static", entryType: "static", key: "privacy", vars: { ...priceVars(null, locale), name: t.seoNames.privacy }, defaults: { description: t.seoDefaults.privacy } });
 }
 
-// The privacy policy: an introduction, then a section each. The last section (Contact us) ends with the
-// shop's email from the business details, so it follows what the dashboard's Site settings hold.
+// The policy is edited in the dashboard (SEO → Content → Privacy policy). The text below is only the
+// fallback: it shows when no text is saved for the language, so the page is never empty.
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privacy">) {
   const { locale } = await routeParams(params);
   if (!hasLocale(locale)) notFound();
   const [t, business] = await Promise.all([getTexts(locale), getBusiness()]);
   const { intro, sections } = t.legal.privacy;
   return (
-    <PlainPage wide title={t.legal.privacyTitle} crumbs={{ locale, label: t.pdp.breadcrumb, items: [{ name: t.pdp.home, path: "/" }, { name: t.legal.privacyTitle, path: "/privacy" }] }}>
-      <p>{intro}</p>
-      {sections.map((section, index) => (
-        <section key={section.title}>
-          <h2>{section.title}</h2>
-          {section.text.map((paragraph, i) => (
-            <p key={i}>
-              {paragraph}
-              {/* The contact section's sentence ends where the email begins. */}
-              {index === sections.length - 1 && i === section.text.length - 1 && business.email ? (
-                <>
-                  {" "}
-                  <a href={`mailto:${business.email}`} dir="ltr">{business.email}</a>
-                  .
-                </>
-              ) : null}
-            </p>
+    <LegalPage
+      locale={locale}
+      pageKey="privacy"
+      path="/privacy"
+      defaultTitle={t.legal.privacyTitle}
+      fallback={
+        <>
+          <p>{intro}</p>
+          {sections.map((section, index) => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              {section.text.map((paragraph, i) => (
+                <p key={i}>
+                  {paragraph}
+                  {/* The contact section's sentence ends where the email begins. */}
+                  {index === sections.length - 1 && i === section.text.length - 1 && business.email ? (
+                    <>
+                      {" "}
+                      <a href={`mailto:${business.email}`} dir="ltr">{business.email}</a>
+                      .
+                    </>
+                  ) : null}
+                </p>
+              ))}
+            </section>
           ))}
-        </section>
-      ))}
-    </PlainPage>
+        </>
+      }
+    />
   );
 }
